@@ -413,7 +413,7 @@ def decompose(video: str | Path, out_dir: str | Path, *, use_vlm: bool = False, 
                         clip = cut_clip(video, first["start"], min(span, 12.0), out / "clips" / f"{first['id']}.mp4", width=480, audio=spoken)
                         media.insert(0, (clip, "video/mp4"))
                     raw = client.ask_json(prompt, media)
-                except Exception as exc:  # keep going; deterministic result stands
+                except Exception:  # keep going; deterministic result stands
                     raw = None
                     if spoken and client.media in ("both", "video"):  # an endpoint that refuses a clip with sound still gets the picture
                         try:
@@ -1095,7 +1095,6 @@ def finalize(breakdown: dict, out: Path, engine: str | None = None) -> dict:
         "vlm": vlm_note(breakdown.get("analysis", {}).get("vlm") or {}, breakdown.get("analysis", {}).get("review")),
     }
     sb_items = []
-    import cv2
 
     for r in shot_records:
         img = read_image(out / r["assets"]["first_frame"])

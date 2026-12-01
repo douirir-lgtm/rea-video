@@ -761,7 +761,7 @@ def cmd_plan(args) -> int:
     from .integrations.capsule_cinema import ref_clips
     from .pipeline import finalize
     from .plan import CAP, Planner, user_capabilities
-    from .production import _norm, pick_model
+    from .production import _norm
 
     out = Path(args.out_dir)
     intent = load_intent(out)

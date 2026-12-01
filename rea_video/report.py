@@ -356,7 +356,6 @@ def _picture_how(b: dict) -> str:
 def _layers_md(b: dict) -> list[str]:
     """Concrete production pipeline summary for this specific video (no generic textbook filler)."""
     s = b["summary"]
-    plan = b.get("production_plan") or {}
     n_by: dict[str, int] = {}
     for r in b["shots"]:
         n_by[r["base"]["label_zh"]] = n_by.get(r["base"]["label_zh"], 0) + 1

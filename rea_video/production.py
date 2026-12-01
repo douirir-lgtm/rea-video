@@ -20,11 +20,9 @@ from pathlib import Path
 import cv2
 
 from .util import read_image
-from .classify import LABEL_ZH
 from .aspects.camera import SUPPORT_ZH
 from .aspects.vocab import canon, show
-from .plan import CODE_STYLES, Planner, code_scene, shot_prompts, with_acting
-from . import performance
+from .plan import CODE_STYLES, Planner, code_scene
 
 from .generation import ALL_GEN_LABELS, GEN_LABELS  # noqa: E402  what a video model makes, per remake intent
 

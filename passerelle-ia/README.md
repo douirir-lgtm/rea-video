@@ -1,0 +1,12 @@
+# Super cerveau : passerelle personnelle vers des IA gratuites
+
+Un connecteur Claude avec un seul outil, `consulter_ia`, qui pose une question à Gemini, GLM et Nemotron.
+La liste des modèles est fermée dans `src/index.js` : aucun modèle payant d'OpenRouter ne peut être appelé.
+Gemini reste gratuit tant que la facturation n'est pas activée sur le projet Google de la clé.
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/douirir-lgtm/rea-video/tree/main/passerelle-ia)
+
+1. Toucher le bouton et remplir les trois secrets demandés (jamais dans ce dépôt).
+2. Dans Claude : Connecteurs, Ajouter un connecteur personnalisé, adresse `https://<adresse du Worker>/mcp`, connexion « API key », envoi « Authorization: Bearer », avec le même code d'accès.
+
+Sans code d'accès d'au moins 20 caractères, la passerelle refuse tout. Elle n'enregistre ni questions ni réponses, mais Google et OpenRouter les reçoivent : pas de donnée personnelle.

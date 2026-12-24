@@ -7,7 +7,6 @@
   "cloudflare": {
     "bindings": {
       "GEMINI_API_KEY": { "description": "Clé gratuite Google : [AI Studio](https://aistudio.google.com/apikey)" },
-      "OPENROUTER_API_KEY": { "description": "Clé OpenRouter, sans crédit : [mes clés](https://openrouter.ai/settings/keys)" },
       "CODE_ACCES": { "description": "Mot de passe inventé, **20 caractères minimum**. Le même sera collé dans Claude." }
     }
   }

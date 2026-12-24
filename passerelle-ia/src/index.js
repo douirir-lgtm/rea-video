@@ -110,7 +110,14 @@ const json = (corps, status = 200, headers = {}) => Response.json(corps, { statu
 
 export default {
   async fetch(request, env) {
-    if (new URL(request.url).pathname !== "/mcp") return new Response("Introuvable", { status: 404 });
+    const { pathname } = new URL(request.url);
+    if (pathname === "/") {
+      // Page de contrôle : dit seulement si les deux réglages sont en place, jamais leur valeur.
+      const cle = env.GEMINI_API_KEY ? "en place" : "MANQUANTE";
+      const code = (env.CODE_ACCES || "").length >= 20 ? "en place" : "MANQUANT ou trop court (20 caractères minimum)";
+      return new Response(`Passerelle en ligne.\nGEMINI_API_KEY : ${cle}\nCODE_ACCES : ${code}\n`, { headers: { "content-type": "text/plain; charset=utf-8" } });
+    }
+    if (pathname !== "/mcp") return new Response("Introuvable", { status: 404 });
     if (!(await codeValide(request, env))) return json({ error: "Accès refusé" }, 401, { "www-authenticate": "Bearer" });
     if (request.method !== "POST") return new Response(null, { status: 405, headers: { allow: "POST" } });
     let m;
